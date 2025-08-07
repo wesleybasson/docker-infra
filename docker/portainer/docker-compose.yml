@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    restart: unless-stopped
+    ports:
+      - "9443:9443"  # HTTPS Portainer dashboard
+      - "9000:9000"  # Optional: HTTP (not secure)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    networks:
+      - infra_net
+
+volumes:
+  portainer_data:
+
+networks:
+  infra_net:
+    name: infra_net
+    external: true

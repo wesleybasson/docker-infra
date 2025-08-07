@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  watchtower:
+    image: containrrr/watchtower
+    container_name: watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${DOCKER_CONFIG_BASE}/.docker/config.json:/config.json:ro
+    environment:
+      WATCHTOWER_CLEANUP: ${WATCHTOWER_CLEANUP}
+      WATCHTOWER_POLL_INTERVAL: ${WATCHTOWER_POLL_INTERVAL}
+      WATCHTOWER_LABEL_ENABLE: "true"
+      WATCHTOWER_DEBUG: "true"
+      REGISTRY_AUTH_FILE: /config/config.json
+    command: --interval ${WATCHTOWER_POLL_INTERVAL} ${WATCHED_CONTAINERS}
+    networks:
+      - infra_net
+
+networks:
+  infra_net:
+    name: infra_net
+    external: true
